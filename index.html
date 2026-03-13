@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Holics – Dhule | Where Coffee Meets Conversations</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN with Configuration) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            dark: '#3B1F1B',   /* Primary */
+                            latte: '#C69C6D',  /* Secondary */
+                            mocha: '#8B4513',  /* Accent */
+                            cream: '#FFF8F2',  /* Background */
+                            text: '#2C2C2C',   /* Text */
+                        }
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%, 100%': { boxShadow: '0 0 5px #C69C6D' },
+                            '50%': { boxShadow: '0 0 20px #C69C6D' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B4513;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B1F1B;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #FFF8F2;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(59, 31, 27, 0.9);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-coffee-cream text-coffee-text font-inter antialiased overflow-x-hidden">
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="text-center">
+            <i class="fas fa-mug-hot text-6xl text-coffee-mocha animate-bounce"></i>
+            <h2 class="mt-4 font-poppins text-2xl font-bold text-coffee-dark">Cafe Holics</h2>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav text-white transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <h1 class="font-poppins text-2xl font-bold tracking-wider">CAFE HOLICS<span class="text-coffee-latte">.</span></h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-coffee-latte px-3 py-2 rounded-md font-medium transition">Home</a>
+                        <a href="#about" class="hover:text-coffee-latte px-3 py-2 rounded-md font-medium transition">About</a>
+                        <a href="#menu" class="hover:text-coffee-latte px-3 py-2 rounded-md font-medium transition">Menu</a>
+                        <a href="#gallery" class="hover:text-coffee-latte px-3 py-2 rounded-md font-medium transition">Gallery</a>
+                        <a href="#reviews" class="hover:text-coffee-latte px-3 py-2 rounded-md font-medium transition">Reviews</a>
+                        <a href="#contact" class="bg-coffee-latte text-coffee-dark px-5 py-2 rounded-full font-bold hover:bg-white transition">Visit Us</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-coffee-latte focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-coffee-dark border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" class="block hover:bg-coffee-mocha px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="block hover:bg-coffee-mocha px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#menu" class="block hover:bg-coffee-mocha px-3 py-2 rounded-md text-base font-medium">Menu</a>
+                <a href="#gallery" class="block hover:bg-coffee-mocha px-3 py-2 rounded-md text-base font-medium">Gallery</a>
+                <a href="#contact" class="block bg-coffee-latte text-coffee-dark mx-4 mt-4 px-3 py-2 rounded-md font-bold">Visit Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1️⃣ HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                 alt="Cafe Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-coffee-dark/90 to-coffee-dark/60"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <!-- Content -->
+            <div class="text-center md:text-left" data-aos="fade-right">
+                <span class="text-coffee-latte font-bold tracking-widest uppercase mb-2 block">Welcome to Dhule</span>
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-poppins font-bold text-white leading-tight mb-6">
+                    Where Coffee Meets <br> <span class="text-coffee-latte">Conversations</span>
+                </h1>
+                <p class="text-gray-300 text-lg mb-8 max-w-lg mx-auto md:mx-0 font-inter">
+                    Welcome to Cafe Holics Dhule – The favorite hangout spot for coffee lovers. Experience the cozy vibe with every sip.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#menu" class="px-8 py-4 bg-coffee-latte text-coffee-dark font-bold rounded-full hover:bg-white transition transform hover:scale-105 shadow-lg">
+                        View Menu <i class="fas fa-mug-hot ml-2"></i>
+                    </a>
+                    <a href="#" class="px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-coffee-dark transition transform hover:scale-105">
+                        Order on WhatsApp <i class="fab fa-whatsapp ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Animation Image -->
+            <div class="hidden md:block relative" data-aos="fade-left">
+                <!-- Placeholder for transparent cup image -->
+                <img src="https://png.pngtree.com/png-vector/20230415/ourmid/pngtree-coffee-cup-vector-png-image_6707649.png" 
+                     alt="Floating Coffee Cup" 
+                     class="w-3/4 mx-auto animate-float drop-shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2️⃣ ABOUT SECTION -->
+    <section id="about" class="py-20 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Images Grid -->
+                <div class="relative" data-aos="fade-right">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=500" class="rounded-2xl shadow-lg w-full h-64 object-cover transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=500" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div data-aos="fade-up">
+                    <h4 class="text-coffee-mocha font-bold uppercase tracking-wider mb-2">Our Story</h4>
+                    <h2 class="text-4xl font-poppins font-bold text-coffee-dark mb-6">Dhule's Favorite Coffee Spot</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Cafe Holics is one of Dhule's most loved cafes, known for its rich cold coffees, decadant chocolate shakes, delicious snacks, and a cozy ambiance.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Whether you are looking for a place to work, a romantic date spot, or a college hangout zone, our doors are open for you. We brew memories, one cup at a time.
+                    </p>
+                    
+                    <div class="flex gap-8">
+                        <div>
+                            <h3 class="text-3xl font-bold text-coffee-mocha">5k+</h3>
+                            <p class="text-sm text-gray-500">Happy Customers</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-coffee-mocha">50+</h3>
+                            <p class="text-sm text-gray-500">Menu Items</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ WHY PEOPLE LOVE CAFE HOLICS (Moved up for flow) -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-8 rounded-2xl hover:shadow-xl transition border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-coffee-cream rounded-full flex items-center justify-center mx-auto mb-6 text-coffee-mocha text-2xl">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-dark mb-3">Premium Coffee Taste</h3>
+                    <p class="text-gray-600">Rich blends sourced from the finest beans to give you the perfect kick.</p>
+                </div>
+                <div class="p-8 rounded-2xl hover:shadow-xl transition border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-coffee-cream rounded-full flex items-center justify-center mx-auto mb-6 text-coffee-mocha text-2xl">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-dark mb-3">Perfect Hangout Spot</h3>
+                    <p class="text-gray-600">Cozy interiors, great music, and free WiFi make it the best place to chill.</p>
+                </div>
+                <div class="p-8 rounded-2xl hover:shadow-xl transition border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-coffee-cream rounded-full flex items-center justify-center mx-auto mb-6 text-coffee-mocha text-2xl">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-dark mb-3">Affordable Prices</h3>
+                    <p class="text-gray-600">Premium taste doesn't have to be expensive. Enjoy luxury on a budget.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ SIGNATURE MENU SECTION -->
+    <section id="menu" class="py-20 bg-coffee-cream">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-down">
+                <h4 class="text-coffee-mocha font-bold uppercase tracking-wider mb-2">Taste the Best</h4>
+                <h2 class="text-4xl font-poppins font-bold text-coffee-dark">Signature Menu</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300 group" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-coffee-dark">Classic Cold Coffee</h3>
+                            <span class="text-coffee-mocha font-bold">₹80</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Thick, creamy, and topped with chocolate powder.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-coffee-dark">Chocolate Shake</h3>
+                            <span class="text-coffee-mocha font-bold">₹110</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Rich chocolate blend loaded with choco chips.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-coffee-dark">Sizzling Brownie</h3>
+                            <span class="text-coffee-mocha font-bold">₹150</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Hot brownie served with vanilla ice cream.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300 group" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-coffee-dark">Peri Peri Fries</h3>
+                            <span class="text-coffee-mocha font-bold">₹90</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Crispy fries tossed in spicy peri peri masala.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1575252662039-444f24c32b50?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-coffee-dark">Royal Falooda</h3>
+                            <span class="text-coffee-mocha font-bold">₹120</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Rose syrup, vermicelli, sabja seeds, and ice cream.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-coffee-dark">Mango Mastani</h3>
+                            <span class="text-coffee-mocha font-bold">₹140</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Pune's famous thick mango shake with dry fruits.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border-b-2 border-coffee-mocha text-coffee-mocha font-bold hover:text-coffee-dark hover:border-coffee-dark transition">View Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ GALLERY SECTION -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h4 class="text-coffee-mocha font-bold uppercase tracking-wider mb-2">Our Vibes</h4>
+                <h2 class="text-4xl font-poppins font-bold text-coffee-dark">Gallery</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-auto md:h-[600px]">
+                <!-- Large Item -->
+                <div class="col-span-2 row-span-2 relative overflow-hidden rounded-xl group" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <p class="text-white font-bold">Good Times</p>
+                    </div>
+                </div>
+                
+                <!-- Small Items -->
+                <div class="relative overflow-hidden rounded-xl group" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1542852230-01cc0337c767?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="relative overflow-hidden rounded-xl group" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="relative overflow-hidden rounded-xl group" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1461023058943-48dbf9456e20?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="relative overflow-hidden rounded-xl group" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ CUSTOMER REVIEWS -->
+    <section id="reviews" class="py-20 bg-coffee-cream">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-poppins font-bold text-coffee-dark">What Customers Say</h2>
+            </div>
+
+            <!-- Responsive Grid for Testimonials -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm relative" data-aos="fade-up">
+                    <i class="fas fa-quote-left text-4xl text-coffee-latte/30 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6 relative z-10 italic">"Best cold coffee in Dhule! The ambiance is so chill, perfect for working or just catching up with friends."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full mr-3 flex items-center justify-center font-bold text-coffee-dark">R</div>
+                        <div>
+                            <h5 class="font-bold text-coffee-dark">Rahul P.</h5>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm relative" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-quote-left text-4xl text-coffee-latte/30 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6 relative z-10 italic">"The chocolate shake is to die for. Definitely the perfect place to hang out with friends in the evening."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full mr-3 flex items-center justify-center font-bold text-coffee-dark">S</div>
+                        <div>
+                            <h5 class="font-bold text-coffee-dark">Sneha K.</h5>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm relative" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-quote-left text-4xl text-coffee-latte/30 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 mb-6 relative z-10 italic">"Amazing shakes and desserts. The staff is very polite and the service is quick. Highly recommended!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full mr-3 flex items-center justify-center font-bold text-coffee-dark">A</div>
+                        <div>
+                            <h5 class="font-bold text-coffee-dark">Amit J.</h5>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8️⃣ CALL TO ACTION & MAP -->
+    <section id="contact" class="relative bg-coffee-dark py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- CTA Text -->
+                <div class="text-center lg:text-left" data-aos="fade-right">
+                    <h2 class="text-4xl lg:text-5xl font-poppins font-bold text-white mb-6">Visit Cafe Holics Today!</h2>
+                    <p class="text-coffee-latte text-xl mb-8">Craving something sweet? We have a table waiting for you.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-coffee-latte text-coffee-dark font-bold px-8 py-4 rounded-full animate-glow hover:bg-white transition">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Get Directions
+                        </button>
+                        <button class="bg-transparent border-2 border-coffee-latte text-coffee-latte font-bold px-8 py-4 rounded-full hover:bg-coffee-latte hover:text-coffee-dark transition">
+                            <i class="fab fa-whatsapp mr-2"></i> Order Now
+                        </button>
+                    </div>
+                    
+                    <div class="mt-8 text-white/80">
+                        <p class="font-bold"><i class="fas fa-map-pin mr-2 text-coffee-latte"></i> Address:</p>
+                        <p>Lane No.4, near Bank of Maharashtra,<br>Kholgalli, Dhule, Maharashtra</p>
+                    </div>
+                </div>
+
+                <!-- Google Map -->
+                <div class="bg-white p-2 rounded-xl h-80 lg:h-96 w-full shadow-2xl" data-aos="fade-left">
+                    <!-- Embedded Google Map -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.962058348911!2d74.7744!3d20.9042!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdec5f2c562e315%3A0x6a0b3b3b3b3b3b3b!2sDhule%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; border-radius: 0.5rem;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9️⃣ FOOTER -->
+    <footer class="bg-[#2a1613] text-white pt-16 pb-8 border-t border-coffee-mocha/30">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <h2 class="text-2xl font-poppins font-bold mb-4">CAFE HOLICS<span class="text-coffee-latte">.</span></h2>
+                    <p class="text-gray-400 max-w-sm">The perfect place for coffee conversations. Serving the best beans in Dhule with love and warmth.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-coffee-latte">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#menu" class="hover:text-white transition">Menu</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-coffee-latte">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i> hello@cafeholics.com</li>
+                        <li class="flex gap-4 mt-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-coffee-latte hover:text-coffee-dark transition"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-500 hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-500 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 Cafe Holics Dhule. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition hover:-translate-y-1 z-50 text-3xl">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Loader Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
